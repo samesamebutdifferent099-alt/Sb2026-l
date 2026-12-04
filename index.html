@@ -338,4 +338,81 @@ function cutCake(){
   $('#candles').classList.add('out');
   setTimeout(()=>{ $('#candles').classList.add('gone'); $('#knife').classList.add('go'); },900);
   setTimeout(()=>{ $('#cakeWrap').classList.add('cut'); },1750);
-  setTimeout(()=>{ confetti(); $('#cakeTitle').classList.add('hidden'); $('#afterCut').class
+  setTimeout(()=>{ confetti(); $('#cakeTitle').classList.add('hidden'); $('#afterCut').classList.remove('hidden'); },2300);
+}
+$('#cutBtn').onclick=cutCake;
+$('#cakeWrap').onclick=cutCake;
+
+/* memory lane */
+const M=CONFIG.memories; let idx=0, token=0;
+$('#dots').innerHTML=M.map(()=>'<span class="dot"></span>').join('');
+function render(){
+  const m=M[idx], t=++token, photo=$('#photo'), card=$('#card');
+  photo.innerHTML='<div class="ph">💗</div>';
+  getPhoto(m.n, src=>{
+    if(t!==token) return;
+    photo.innerHTML = m.pos
+      ? '<img class="cover" style="object-position:'+m.pos+'" src="'+src+'" alt="">'
+      : '<div class="blur" style="background-image:url(\''+src+'\')"></div><img class="contain" src="'+src+'" alt="">';
+  }, ()=>{ if(t===token) photo.innerHTML='<div class="ph">📷 Photo '+m.n+'</div>'; });
+  $('#memTitle').textContent=m.title||'';
+  $('#memNote').textContent=m.note||'';
+  card.style.setProperty('--tilt',(idx%2?1.5:-1.5)+'deg');
+  card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+  $$('.dot').forEach((d,i)=>d.classList.toggle('on',i===idx));
+  $('#prevBtn').style.visibility=idx?'visible':'hidden';
+  $('#nextBtn').textContent=idx===M.length-1?'One last thing 💌':'Next ›';
+}
+function next(){ if(idx<M.length-1){idx++;render();} else { show('final'); typeLetter(); } }
+function prev(){ if(idx>0){idx--;render();} }
+$('#laneBtn').onclick=()=>{ idx=0; render(); show('memories'); };
+$('#nextBtn').onclick=next;
+$('#prevBtn').onclick=prev;
+let sx=null;
+$('#memories').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+$('#memories').addEventListener('touchend',e=>{
+  if(sx===null) return;
+  const dx=e.changedTouches[0].clientX-sx;
+  if(Math.abs(dx)>50) (dx<0?next:prev)();
+  sx=null;
+});
+$('#photo').onclick=()=>{
+  const s=cache[M[idx].n];
+  if(s){ $('#lbImg').src=s; $('#lightbox').classList.remove('hidden'); }
+};
+$('#lightbox').onclick=()=>$('#lightbox').classList.add('hidden');
+
+/* letter (tap the letter to skip typing) */
+let typing;
+function typeLetter(){
+  const el=$('#letterText'), box=$('#letter'), txt=CONFIG.letter.trim();
+  let i=0; el.textContent=''; el.classList.remove('done'); clearInterval(typing);
+  typing=setInterval(()=>{
+    el.textContent=txt.slice(0,++i);
+    box.scrollTop=box.scrollHeight;
+    if(i>=txt.length){
+      clearInterval(typing); el.classList.add('done');
+      $('#sign').classList.add('show'); $('#closeBtn').classList.remove('hidden');
+    }
+  },35);
+  box.onclick=()=>{ if(i<txt.length) i=txt.length-1; };
+}
+$('#closeBtn').onclick=()=>{ show('end'); confetti(); };
+
+/* replay */
+$('#replayBtn').onclick=()=>{
+  cut=false;
+  $('#cakeWrap').classList.remove('cut');
+  $('#candles').className='candles';
+  $('#knife').className='knife';
+  $('#afterCut').classList.add('hidden');
+  $('#cutBtn').classList.remove('hidden');
+  $('#cakeTitle').classList.remove('hidden');
+  $('#cakeTitle').textContent='Make a wish… 🕯️';
+  $('#sign').classList.remove('show');
+  $('#closeBtn').classList.add('hidden');
+  idx=0; show('intro');
+};
+</script>
+</body>
+</html>
