@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b0a1f">
+<title>For Shreya 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:'Poppins',sans-serif;color:#fff;background:linear-gradient(160deg,#2b0a1f,#5c1238 55%,#8a1f4f)}
+.screen{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));text-align:center;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.screen.active{opacity:1;visibility:visible}
+.script{font-family:'Dancing Script',cursive;font-weight:700}
+h1.script{font-size:clamp(2.5rem,12vw,4rem);line-height:1.1;text-shadow:0 0 22px rgba(255,92,138,.8)}
+h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,138,.6)}
+.sub{opacity:.85;font-weight:300;margin:12px auto 24px;max-width:320px}
+.btn{border:0;border-radius:50px;padding:14px 28px;font:600 1rem 'Poppins',sans-serif;color:#fff;background:linear-gradient(135deg,#ff5c8a,#ff8fab);box-shadow:0 8px 25px rgba(255,92,138,.45);animation:pulse 2.2s infinite;cursor:pointer}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6);box-shadow:none;animation:none}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.hidden{display:none!important}
+
+#hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.heart{position:absolute;bottom:-40px;opacity:.75;animation:floatUp linear forwards}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+#confetti{position:fixed;inset:0;z-index:20;pointer-events:none}
+
+#code{width:240px;padding:14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;font:600 1.1rem 'Poppins',sans-serif;text-align:center;letter-spacing:1px;margin-bottom:18px;outline:none}
+#code::placeholder{color:rgba(255,255,255,.5)}
+#err{color:#ffd1dc;min-height:24px;margin-top:12px;font-size:.9rem}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.gift{font-size:4.5rem;animation:bounce 1.6s infinite;margin-bottom:10px}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+
+/* CAKE */
+.cake-wrap{position:relative;width:260px;height:290px;margin:10px 0 18px;cursor:pointer}
+.plate{position:absolute;bottom:4px;left:50%;width:270px;height:26px;margin-left:-135px;border-radius:50%;background:radial-gradient(#fff,#d9d9d9);box-shadow:0 10px 25px rgba(0,0,0,.35)}
+.half{position:absolute;inset:0;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.half.left{clip-path:inset(0 50% 0 0)}
+.half.right{clip-path:inset(0 0 0 50%)}
+.cut .half.left{transform:translateX(-24px) rotate(-5deg)}
+.cut .half.right{transform:translateX(24px) rotate(5deg)}
+.tier{position:absolute;left:50%;border-radius:14px 14px 8px 8px;overflow:hidden}
+.tier.bottom{bottom:18px;width:230px;height:100px;margin-left:-115px;background:linear-gradient(#ffc6d5,#f48fb1)}
+.tier.top{bottom:118px;width:160px;height:78px;margin-left:-80px;background:linear-gradient(#fff0f5,#ffbfd0)}
+.tier::before{content:'';position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(#fff,#fff) top/100% 9px no-repeat,radial-gradient(circle at 10px 8px,#fff 9px,transparent 10px) 0 0/20px 26px repeat-x}
+.tier::after{content:'';position:absolute;left:8px;right:8px;bottom:10px;height:10px;background:radial-gradient(circle,#ff5c8a 3.5px,transparent 4.5px) 0 0/18px 10px repeat-x}
+.cake-name{position:absolute;left:0;right:0;top:34px;font:700 1.9rem 'Dancing Script',cursive;color:#ad1457}
+.candles{position:absolute;bottom:196px;left:50%;width:90px;margin-left:-45px;display:flex;justify-content:space-between;transition:opacity .5s}
+.candle{position:relative;width:11px;height:42px;border-radius:3px;background:repeating-linear-gradient(45deg,#fff 0 6px,#ff8fab 6px 12px)}
+.flame{position:absolute;top:-24px;left:50%;width:14px;height:22px;margin-left:-7px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff8b0,#ffc107 45%,#ff6f00 80%);box-shadow:0 0 18px 6px rgba(255,193,7,.55);transform-origin:50% 100%;animation:flicker .25s infinite alternate;transition:transform .4s,opacity .4s}
+@keyframes flicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08,.94) rotate(2deg)}}
+.candles.out .flame{animation:none;transform:scale(0);opacity:0}
+.candles.out .candle::after{content:'';position:absolute;top:-14px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:rgba(230,230,230,.7);animation:smoke 1.3s forwards}
+@keyframes smoke{to{transform:translateY(-45px) scale(3.5);opacity:0}}
+.candles.gone{opacity:0}
+.knife{position:absolute;top:-40px;left:50%;width:18px;height:140px;margin-left:-9px;z-index:5;opacity:0;pointer-events:none}
+.knife::before{content:'';position:absolute;top:0;left:3px;width:12px;height:46px;border-radius:5px;background:linear-gradient(90deg,#4e342e,#795548,#4e342e)}
+.knife::after{content:'';position:absolute;top:46px;left:0;width:18px;height:94px;border-radius:2px 2px 14px 0;background:linear-gradient(90deg,#9e9e9e,#fff 40%,#cfcfcf)}
+.knife.go{animation:knifeCut 1.4s ease-in-out forwards}
+@keyframes knifeCut{0%{opacity:0;transform:translateY(-30px)}20%{opacity:1;transform:translateY(-30px)}65%{opacity:1;transform:translateY(150px)}100%{opacity:0;transform:translateY(150px)}}
+#afterCut h1{font-size:clamp(2.2rem,10vw,3rem)}
+#afterCut .sub{margin:8px auto 18px}
+.pop{animation:popIn .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* MEMORIES */
+.card{width:min(86vw,360px);background:#fffaf7;color:#4a1a2c;padding:12px 12px 16px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.4);margin:10px 0 14px;transform:rotate(var(--tilt,0deg))}
+.card.in{animation:cardIn .55s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) rotate(-4deg) scale(.95)}to{opacity:1;transform:rotate(var(--tilt,0deg))}}
+.photo{position:relative;width:100%;height:min(44vh,420px);border-radius:3px;overflow:hidden;background:#f8bbd0;cursor:zoom-in}
+.photo .blur{position:absolute;inset:-25px;background-size:cover;background-position:center;filter:blur(18px) brightness(.85)}
+.photo img{position:relative;width:100%;height:100%;display:block}
+.photo img.contain{object-fit:contain}
+.photo img.cover{object-fit:cover}
+.photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ad1457;font-weight:600;background:linear-gradient(135deg,#ffd1dc,#f8bbd0)}
+.mem-title{font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:#c2185b;margin-top:12px;font-weight:600}
+.mem-note{font:600 1.3rem/1.3 'Dancing Script',cursive;margin-top:4px}
+.dots{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;max-width:320px}
+.dot{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.35);transition:.3s}
+.dot.on{background:#ff8fab;width:18px}
+.nav{display:flex;gap:12px}
+.hint{font-size:.72rem;opacity:.6;margin-top:10px}
+#lightbox{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* LETTER */
+.letter{width:min(88vw,380px);max-height:62vh;overflow-y:auto;color:#4a1a2c;border-radius:10px;padding:24px 22px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.4);margin-bottom:22px;background:repeating-linear-gradient(#fffaf7 0 31px,#f6d6df 31px 32px)}
+.letter h2{color:#ad1457;text-shadow:none;margin-bottom:8px}
+#letterText{white-space:pre-line;font-size:.98rem;line-height:32px}
+#letterText::after{content:'|';animation:blink 1s infinite;color:#ad1457}
+#letterText.done::after{content:''}
+@keyframes blink{50%{opacity:0}}
+.sign{text-align:right;font-size:1.6rem;color:#ad1457;margin-top:12px;opacity:0;transition:opacity 1s}
+.sign.show{opacity:1}
+
+/* END */
+#end{background:radial-gradient(circle at 50% 40%,rgba(43,10,31,.2),#0d0208 75%)}
+.big-heart{font-size:5rem;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+#musicBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:30;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.1rem}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<canvas id="confetti"></canvas>
+<button id="musicBtn" class="hidden">🔊</button>
+<audio id="music" loop preload="auto"></audio>
+<div id="lightbox" class="hidden"><img id="lbImg" alt=""></div>
+
+<!-- LOCK -->
+<section id="lock" class="screen">
+  <div class="gift">🔒</div>
+  <h2 class="script">Only for <span class="nm"></span></h2>
+  <p class="sub" id="hint"></p>
+  <input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the answer…">
+  <button class="btn" id="unlockBtn">Unlock 💌</button>
+  <p id="err"></p>
+</section>
+
+<!-- INTRO -->
+<section id="intro" class="screen">
+  <div class="gift">🎁</div>
+  <h1 class="script">Happy Birthday<br><span class="nm"></span> 💖</h1>
+  <p class="sub">I made a little something, just for you…</p>
+  <button class="btn" id="openBtn">Open your surprises ✨</button>
+</section>
+
+<!-- CAKE -->
+<section id="cakeScreen" class="screen">
+  <h2 class="script" id="cakeTitle">Make a wish… 🕯️</h2>
+  <div class="cake-wrap" id="cakeWrap">
+    <div class="plate"></div>
+    <div class="half left"><div class="tier bottom"><div class="cake-name nm"></div></div><div class="tier top"></div></div>
+    <div class="half right"><div class="tier bottom"><div class="cake-name nm"></div></div><div class="tier top"></div></div>
+    <div class="candles" id="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+    <div class="knife" id="knife"></div>
+  </div>
+  <button class="btn" id="cutBtn">Cut the cake 🔪</button>
+  <div id="afterCut" class="hidden">
+    <h1 class="script pop">Happy Birthday<br><span class="nm"></span>! 🎉</h1>
+    <p class="sub">May every wish you just made come true 💫</p>
+    <button class="btn" id="laneBtn">Walk down memory lane 📸</button>
+  </div>
+</section>
+
+<!-- MEMORY LANE -->
+<section id="memories" class="screen">
+  <h2 class="script">Our Memory Lane 💞</h2>
+  <div class="card" id="card">
+    <div class="photo" id="photo"></div>
+    <p class="mem-title" id="memTitle"></p>
+    <p class="mem-note" id="memNote"></p>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="nav">
+    <button class="btn ghost" id="prevBtn">‹ Back</button>
+    <button class="btn" id="nextBtn">Next ›</button>
+  </div>
+  <p class="hint">tap a photo to see it full · swipe for more</p>
+</section>
+
+<!-- FINAL NOTE -->
+<section id="final" class="screen">
+  <div class="letter" id="letter">
+    <h2 class="script">My dearest <span class="nm"></span>,</h2>
+    <p id="letterText"></p>
+    <p class="sign script" id="sign"></p>
+  </div>
+  <button class="btn hidden" id="closeBtn">Close with love 💖</button>
+</section>
+
+<!-- END -->
+<section id="end" class="screen">
+  <div class="big-heart">❤️</div>
+  <h1 class="script">I love you</h1>
+  <p class="sub">Happy Birthday, <span class="nm"></span>.<br>This little website ends here… but we never will.</p>
+  <button class="btn ghost" id="replayBtn">Watch again ↺</button>
+</section>
+
+<script>
+/* ================== YOUR CONTENT ================== */
+const CONFIG = {
+  name: "Shreya",
+  from: "",                       // add your name here, e.g. "Rahul"
+
+  passcode: "marinedrive",        // spaces & capitals don't matter
+  hint: "Where did we end up the morning after our whole night out? 🌅",
+
+  music: "",                      // optional: upload song.mp3 and write "song.mp3"
+  folder: "",                     // photos sit next to index.html
+
+  // n = photo file number (1.jpg, 2.jpg …). Listed in story order.
+  // pos = only for video-call screenshots, keeps your face in frame.
+  memories: [
+    { n:3,  title:"The night it all began",
+      note:"The night before our all-night adventure. I didn't know it yet, but my whole life was about to change. Look at that smile — how was I supposed to not fall for you?" },
+    { n:9,  title:"Marine Drive, the morning after",
+      note:"We stayed out the whole night and ended up here. Somewhere between that night and this morning, we chose each other. 💕" },
+    { n:1,  title:"Miles apart, still us", pos:"center 55%",
+      note:"You were away right after we said yes to each other. Video calls became the best part of my day — even this little pout." },
+    { n:2,  title:"Our first official date",
+      note:"Flowers, a nervous me, and you smiling like this. The first of a million dates." },
+    { n:4,  title:"Mumbai dates · the sea",
+      note:"Windy hair, the sea behind us, and your face right next to mine. Perfect." },
+    { n:5,  title:"Mumbai dates · sunset",
+      note:"You, a red rose, and a sunset that still couldn't compete with you. 🌹" },
+    { n:6,  title:"Mumbai dates · that look",
+      note:"The way we look at each other here — I want to keep that look on your face forever." },
+    { n:7,  title:"Mumbai dates · my favourite view",
+      note:"Every corner of this city looks prettier with you in it." },
+    { n:8,  title:"Mumbai dates · cheek to cheek",
+      note:"My favourite place in Mumbai? Right next to you." },
+    { n:10, title:"Just you, being you", pos:"center 45%",
+      note:"Teasing me again… and looking way too cute while doing it. 😌" },
+    { n:11, title:"Us",
+      note:"Your hand on my cheek, mehendi and all. This is what home feels like." },
+    { n:12, title:"Welcome back",
+      note:"The day you came back from home and I came to pick you up. Your head on my shoulder — I didn't want that ride to end." },
+    { n:13, title:"Office elegance",
+      note:"My girl at work — elegant, confident, and still sneaking a smile at me." },
+    { n:14, title:"Coffee date",
+      note:"A coffee date with you is my idea of a perfect day. ☕" },
+    { n:15, title:"Resort days",
+      note:"Grey skies, crashing waves, and you — still the brightest thing in the picture." },
+    { n:16, title:"Teasing me, part two", pos:"center 35%",
+      note:"Exhibit B: you, being adorable on purpose. I have no defence against this face. 🐶" },
+    { n:17, title:"And infinitely more",
+      note:"Endless reflections, just like the endless memories I still want to make with you. ✨" }
+  ],
+
+  letter: `
+Happy birthday, my love.
+
+Do you remember that night we stayed out till morning? Somewhere between the city lights and sitting at Marine Drive at dawn, I knew I didn't want to spend another day without you being mine. And somehow, you chose me too.
+
+Since then, you've been my favourite video call, my favourite date, my favourite person to pick up, and my favourite distraction from everything else. You tease me, you make me laugh, and you turn ordinary days into memories. I'm so proud of the woman you are.
+
+Thank you for every smile, every late-night talk, and every cute face you pull just to annoy me. I promise to keep holding your hand through all of it — the sunsets, the coffee dates, the long drives, and everything that's still waiting for us.
+
+Today is all about you. I love you more than this little website could ever say.
+`
+};
+/* ================================================== */
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+$$('.nm').forEach(e=>e.textContent=CONFIG.name);
+$('#sign').textContent=CONFIG.from ? '— Forever yours, '+CONFIG.from+' ❤️' : '— Forever yours ❤️';
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('active',s.id===id));}
+
+/* floating hearts */
+const hearts=$('#hearts'), icons=['💖','💕','💗','🌸','✨'];
+setInterval(()=>{
+  const h=document.createElement('span');
+  h.className='heart'; h.textContent=icons[Math.random()*icons.length|0];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(14+Math.random()*18)+'px';
+  h.style.animationDuration=(6+Math.random()*6)+'s';
+  hearts.appendChild(h); setTimeout(()=>h.remove(),12500);
+},700);
+
+/* confetti */
+function confetti(){
+  const c=$('#confetti'), x=c.getContext('2d');
+  c.width=innerWidth; c.height=innerHeight;
+  const cols=['#ff5c8a','#ffd166','#06d6a0','#8ecae6','#ffffff','#c77dff'];
+  const p=Array.from({length:170},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1.5+Math.random()*3,r:Math.random()*6,vr:-.2+Math.random()*.4,col:cols[Math.random()*cols.length|0]}));
+  let t=0;
+  (function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.col;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore();});
+    if(++t<340) requestAnimationFrame(draw); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+/* music */
+const music=$('#music');
+if(CONFIG.music) music.src=CONFIG.music;
+function startMusic(){
+  if(!CONFIG.music) return;
+  music.play().then(()=>$('#musicBtn').classList.remove('hidden')).catch(()=>{});
+}
+$('#musicBtn').onclick=()=>{
+  if(music.paused){music.play();$('#musicBtn').textContent='🔊';}
+  else{music.pause();$('#musicBtn').textContent='🔇';}
+};
+
+/* photos: tries .jpg, .jpeg, .png automatically */
+const EXTS=['.jpg','.jpeg','.png','.JPG','.JPEG','.PNG','.webp'];
+const cache={}, waiting={};
+function getPhoto(n,ok,fail){
+  if(cache[n]) return ok(cache[n]);
+  if(cache[n]===false) return fail();
+  (waiting[n]=waiting[n]||[]).push([ok,fail]);
+  if(waiting[n].length>1) return;
+  let k=0; const img=new Image();
+  const done=v=>{cache[n]=v; waiting[n].forEach(([o,f])=>v?o(v):f()); waiting[n]=[];};
+  img.onload=()=>done(img.src);
+  img.onerror=()=>{ if(++k<EXTS.length) img.src=CONFIG.folder+n+EXTS[k]; else done(false); };
+  img.src=CONFIG.folder+n+EXTS[0];
+}
+
+/* lock */
+const norm=s=>String(s).replace(/\s+/g,'').toLowerCase();
+if(CONFIG.passcode){ $('#hint').textContent=CONFIG.hint; show('lock'); } else show('intro');
+function unlock(){
+  if(norm($('#code').value)===norm(CONFIG.passcode)){
+    $('#code').blur(); show('intro');
+    CONFIG.memories.forEach(m=>getPhoto(m.n,()=>{},()=>{}));
+  } else {
+    $('#err').textContent='Hmm… that\'s not it 🙈 try again';
+    const i=$('#code'); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake');
+  }
+}
+$('#unlockBtn').onclick=unlock;
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+if(!CONFIG.passcode) CONFIG.memories.forEach(m=>getPhoto(m.n,()=>{},()=>{}));
+
+/* intro */
+$('#openBtn').onclick=()=>{ startMusic(); show('cakeScreen'); };
+
+/* cake */
+let cut=false;
+function cutCake(){
+  if(cut) return; cut=true;
+  $('#cutBtn').classList.add('hidden');
+  $('#cakeTitle').textContent='Wish made… ✨';
+  $('#candles').classList.add('out');
+  setTimeout(()=>{ $('#candles').classList.add('gone'); $('#knife').classList.add('go'); },900);
+  setTimeout(()=>{ $('#cakeWrap').classList.add('cut'); },1750);
+  setTimeout(()=>{ confetti(); $('#cakeTitle').classList.add('hidden'); $('#afterCut').class
