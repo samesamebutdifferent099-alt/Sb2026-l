@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2b0a1f">
 <title>For Shreya 💖</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -17,11 +17,14 @@ body{font-family:'Poppins',sans-serif;color:#fff;background:linear-gradient(160d
 .script{font-family:'Dancing Script',cursive;font-weight:700}
 h1.script{font-size:clamp(2.5rem,12vw,4rem);line-height:1.1;text-shadow:0 0 22px rgba(255,92,138,.8)}
 h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,138,.6)}
+.mega{font-size:clamp(3.2rem,16vw,5.5rem)!important}
+.bigtxt{font:800 clamp(2.6rem,13vw,4.6rem)/1.1 'Poppins',sans-serif;letter-spacing:1px;text-shadow:0 0 30px rgba(255,92,138,.9)}
 .sub{opacity:.85;font-weight:300;margin:12px auto 24px;max-width:320px}
 .btn{border:0;border-radius:50px;padding:14px 28px;font:600 1rem 'Poppins',sans-serif;color:#fff;background:linear-gradient(135deg,#ff5c8a,#ff8fab);box-shadow:0 8px 25px rgba(255,92,138,.45);animation:pulse 2.2s infinite;cursor:pointer}
 .btn:active{transform:scale(.95)}
 .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6);box-shadow:none;animation:none}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.choices{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;justify-content:center}
 .hidden{display:none!important}
 #hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .heart{position:absolute;bottom:-40px;opacity:.75;animation:floatUp linear forwards}
@@ -38,6 +41,8 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .gift{font-size:4.5rem;animation:bounce 1.6s infinite;margin-bottom:10px}
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.wavehand{font-size:6.5rem;display:inline-block;transform-origin:70% 80%;animation:wave 1s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(20deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(18deg)}80%{transform:rotate(-6deg)}}
 .cake-wrap{position:relative;width:260px;height:290px;margin:10px 0 18px;cursor:pointer}
 .plate{position:absolute;bottom:4px;left:50%;width:270px;height:26px;margin-left:-135px;border-radius:50%;background:radial-gradient(#fff,#d9d9d9);box-shadow:0 10px 25px rgba(0,0,0,.35)}
 .half{position:absolute;inset:0;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
@@ -75,7 +80,8 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
 .photo img{position:relative;width:100%;height:100%;display:block}
 .photo img.contain{object-fit:contain}
 .photo img.cover{object-fit:cover}
-.photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ad1457;font-weight:600;background:linear-gradient(135deg,#ffd1dc,#f8bbd0)}
+.photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;color:#ad1457;font-weight:600;background:linear-gradient(135deg,#ffd1dc,#f8bbd0)}
+.photo .ph span{display:inline-block;animation:beat 1.2s infinite}
 .mem-title{font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:#c2185b;margin-top:12px;font-weight:600}
 .mem-note{font:600 1.3rem/1.3 'Dancing Script',cursive;margin-top:4px}
 .dots{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;max-width:320px}
@@ -85,16 +91,15 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
 .hint{font-size:.72rem;opacity:.6;margin-top:10px}
 #lightbox{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center}
 #lightbox img{max-width:100%;max-height:100%;object-fit:contain}
-.letter{width:min(88vw,380px);max-height:62vh;overflow-y:auto;color:#4a1a2c;border-radius:10px;padding:24px 22px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.4);margin-bottom:22px;background:repeating-linear-gradient(#fffaf7 0 31px,#f6d6df 31px 32px)}
-.letter h2{color:#ad1457;text-shadow:none;margin-bottom:8px}
-#letterText{white-space:pre-line;font-size:.98rem;line-height:32px}
+.letter{width:min(90vw,390px);max-height:58vh;overflow-y:auto;color:#4a1a2c;border-radius:10px;padding:22px 20px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.4);margin-bottom:20px;background:repeating-linear-gradient(#fffaf7 0 29px,#f6d6df 29px 30px)}
+#letterText{white-space:pre-line;font-size:.95rem;line-height:30px}
 #letterText::after{content:'|';animation:blink 1s infinite;color:#ad1457}
 #letterText.done::after{content:''}
 @keyframes blink{50%{opacity:0}}
-.sign{text-align:right;font-size:1.6rem;color:#ad1457;margin-top:12px;opacity:0;transition:opacity 1s}
+.sign{white-space:pre-line;text-align:right;font-size:1.5rem;line-height:1.3;color:#ad1457;margin-top:12px;opacity:0;transition:opacity 1s}
 .sign.show{opacity:1}
-#end{background:radial-gradient(circle at 50% 40%,rgba(43,10,31,.2),#0d0208 75%)}
-.big-heart{font-size:5rem;animation:beat 1.2s infinite}
+#love{background:radial-gradient(circle at 50% 40%,rgba(138,31,79,.3),#0d0208 80%)}
+.big-heart{font-size:5rem;animation:beat 1.2s infinite;margin-bottom:10px}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
 #musicBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:30;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.1rem}
 #errbar{position:fixed;top:0;left:0;right:0;z-index:99;background:#fff;color:#000;padding:12px;font:13px monospace}
@@ -172,26 +177,50 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
   <p class="hint">tap a photo to see it full · swipe for more</p>
 </section>
 
+<section id="hi" class="screen">
+  <h1 class="script mega">Hii Jana ❤️</h1>
+  <div class="choices">
+    <button class="btn" id="hiBtn">👋 Wave hi</button>
+    <button class="btn ghost" id="naahBtn">Naah</button>
+  </div>
+</section>
+
+<section id="nope" class="screen">
+  <div class="bigtxt" id="nopeTxt">No naa jana 🥺</div>
+</section>
+
+<section id="waved" class="screen">
+  <div class="wavehand">👋</div>
+  <h1 class="script">Hiii 🙈</h1>
+</section>
+
+<section id="hear" class="screen">
+  <div class="gift">🤫</div>
+  <h1 class="script">Wanna hear something?</h1>
+  <div class="choices">
+    <button class="btn" id="yesBtn">Yes 🥰</button>
+    <button class="btn ghost" id="noBtn">No</button>
+  </div>
+</section>
+
 <section id="final" class="screen">
   <div class="letter" id="letter">
-    <h2 class="script">My dearest <span class="nm"></span>,</h2>
     <p id="letterText"></p>
     <p class="sign script" id="sign"></p>
   </div>
-  <button class="btn hidden" id="closeBtn">Close with love 💖</button>
+  <button class="btn hidden" id="moreBtn">One more thing which I forgot to mention… 🤭</button>
 </section>
 
-<section id="end" class="screen">
+<section id="love" class="screen">
   <div class="big-heart">❤️</div>
-  <h1 class="script">I love you</h1>
-  <p class="sub">Happy Birthday, <span class="nm"></span>.<br>This little website ends here… but we never will.</p>
+  <div class="bigtxt" id="loveTxt">I LOVE YOU</div>
+  <p class="sub">Happy Birthday, Jana 💖</p>
   <button class="btn ghost" id="replayBtn">Watch again ↺</button>
 </section>
 
 <script>
 var CONFIG = {
   name: "Shreya",
-  from: "",
   unlockAt: "2026-12-05T00:00:00+05:30",
   passcode: "marinedrive",
   hint: "Where did we end up the morning after our whole night out? 🌅",
@@ -216,14 +245,17 @@ var CONFIG = {
     { n:16, title:"Naughty video calls", pos:"center 35%", note:"When am I going to get all those smiley, naughty video calls of yours again? 😜" },
     { n:17, title:"Us", note:"Wow. ✨" }
   ],
-  letter: "Happy birthday, my love.\n\nDo you remember that night we stayed out till morning? Somewhere between the city lights and sitting at Marine Drive at dawn, I knew I didn't want to spend another day without you being mine. And somehow, you chose me too.\n\nSince then, you've been my favourite video call, my favourite date, my favourite person to pick up, and my favourite distraction from everything else. You tease me, you make me laugh, and you turn ordinary days into memories. I'm so proud of the woman you are.\n\nThank you for every smile, every late-night talk, and every cute face you pull just to annoy me. I promise to keep holding your hand through all of it — the sunsets, the coffee dates, the long drives, and everything that's still waiting for us.\n\nToday is all about you. I love you more than this little website could ever say."
+  letter: "Hello madam ji,\n\nJesa ki aap jaante hai, we started talking around November, uske baad mujhe 4 mahine lage aapko fasane mai.\n\nFir the day we went to Marine Drive and I got to know how I feel about you. After that, when we went out for the whole night and realised how much we are gonna miss each other… then your confessions 🥰 (not mine btw 😜).\n\nAfter that, when we started dating and I started to realise how good you are, then came the realisation that everything is not green. But also came the realisation of how much I have fallen for you.\n\nNow we are having a lot of fights 😅. Although I don't like those, they still make us know each other more. Aur haan ji, ek baat aur — ladai acha karte hai aap. Aur thode ache bhi lagte ho. Par haste ho to…\n\n“GORI SACHU TU JANAT KE HOOR LAGELU”\n\nSo keep smiling, jana.",
+  sign: "Regards,\nyour cute little monster"
 };
 
 function $(s){return document.querySelector(s);}
 function $$(s){return document.querySelectorAll(s);}
 $$('.nm').forEach(function(e){e.textContent=CONFIG.name;});
-$('#sign').textContent=CONFIG.from?'— Forever yours, '+CONFIG.from+' ❤️':'— Forever yours ❤️';
-function show(id){$$('.screen').forEach(function(s){s.classList.toggle('active',s.id===id);});}
+$('#sign').textContent=CONFIG.sign;
+var current='';
+function show(id){ current=id; $$('.screen').forEach(function(s){s.classList.toggle('active',s.id===id);}); }
+function restart(el){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 
 var hearts=$('#hearts'), icons=['💖','💕','💗','🌸','✨'];
 setInterval(function(){
@@ -257,25 +289,33 @@ $('#musicBtn').onclick=function(){
   if(music.paused){music.play();this.textContent='🔊';} else {music.pause();this.textContent='🔇';}
 };
 
-var EXTS=['.jpg','.jpeg','.png','.JPG','.JPEG','.PNG','.webp'], cache={}, waiting={};
-function getPhoto(n,ok,fail){
-  if(cache[n]) return ok(cache[n]);
-  if(cache[n]===false) return fail();
-  waiting[n]=waiting[n]||[]; waiting[n].push([ok,fail]);
-  if(waiting[n].length>1) return;
-  var k=0, img=new Image();
-  function done(v){cache[n]=v; waiting[n].forEach(function(f){v?f[0](v):f[1]();}); waiting[n]=[];}
-  img.onload=function(){done(img.src);};
-  img.onerror=function(){ k++; if(k<EXTS.length) img.src=CONFIG.folder+n+EXTS[k]; else done(false); };
+/* photos: load one at a time, retry if slow */
+var M=CONFIG.memories, EXTS=['.jpg','.jpeg','.png','.JPG','.JPEG','.PNG'], cache={}, loading={};
+function loadPhoto(n,cb){
+  if(cache[n]) return cb(cache[n]);
+  loading[n]=loading[n]||[]; loading[n].push(cb);
+  if(loading[n].length>1) return;
+  var k=0, tries=0, img=new Image();
+  function finish(v){ if(v) cache[n]=v; var l=loading[n]; loading[n]=[]; l.forEach(function(f){f(v);}); }
+  img.onload=function(){ finish(img.src); };
+  img.onerror=function(){
+    k++;
+    if(k<EXTS.length){ img.src=CONFIG.folder+n+EXTS[k]; }
+    else if(tries<2){ tries++; k=0; setTimeout(function(){ img.src=CONFIG.folder+n+EXTS[0]+'?r='+tries; },1500); }
+    else finish(null);
+  };
   img.src=CONFIG.folder+n+EXTS[0];
 }
-function preload(){CONFIG.memories.forEach(function(m){getPhoto(m.n,function(){},function(){});});}
+var qi=0;
+function preloadNext(){ if(qi>=M.length) return; loadPhoto(M[qi++].n,function(){ preloadNext(); }); }
+preloadNext();
 
+/* lock */
 function norm(s){return String(s).replace(/\s+/g,'').toLowerCase();}
 $('#hint').textContent=CONFIG.hint;
 function unlock(){
   if(norm($('#code').value)===norm(CONFIG.passcode)){
-    $('#code').blur(); show('intro'); preload();
+    $('#code').blur(); show('intro');
   } else {
     $('#err').textContent="Hmm… that's not it 🙈 try again";
     var i=$('#code'); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake');
@@ -289,7 +329,7 @@ var target=new Date(CONFIG.unlockAt).getTime();
 var testMode=location.search.indexOf('test')>-1;
 var cdTimer=null;
 function pad(n){return (n<10?'0':'')+n;}
-function startSite(){ if(CONFIG.passcode) show('lock'); else { show('intro'); preload(); } }
+function startSite(){ if(CONFIG.passcode) show('lock'); else show('intro'); }
 function tick(){
   var d=target-Date.now();
   if(d<=0){ clearInterval(cdTimer); confetti(); startSite(); return; }
@@ -304,6 +344,7 @@ else { show('countdown'); tick(); cdTimer=setInterval(tick,1000); }
 
 $('#openBtn').onclick=function(){ startMusic(); show('cakeScreen'); };
 
+/* cake */
 var cut=false;
 function cutCake(){
   if(cut) return; cut=true;
@@ -316,16 +357,18 @@ function cutCake(){
 $('#cutBtn').onclick=cutCake;
 $('#cakeWrap').onclick=cutCake;
 
-var M=CONFIG.memories, idx=0, token=0;
+/* memory lane */
+var idx=0, token=0;
 $('#dots').innerHTML=M.map(function(){return '<span class="dot"></span>';}).join('');
 function render(){
   var m=M[idx], t=++token, photo=$('#photo'), card=$('#card');
-  photo.innerHTML='<div class="ph">💗</div>';
-  getPhoto(m.n, function(src){
+  if(!cache[m.n]) photo.innerHTML='<div class="ph"><span>💗</span> loading…</div>';
+  loadPhoto(m.n, function(src){
     if(t!==token) return;
+    if(!src){ photo.innerHTML='<div class="ph">Tap to try again 🔄</div>'; return; }
     if(m.pos) photo.innerHTML='<img class="cover" style="object-position:'+m.pos+'" src="'+src+'" alt="">';
     else photo.innerHTML='<div class="blur" style="background-image:url(\''+src+'\')"></div><img class="contain" src="'+src+'" alt="">';
-  }, function(){ if(t===token) photo.innerHTML='<div class="ph">📷 Photo '+m.n+'</div>'; });
+  });
   $('#memTitle').textContent=m.title;
   $('#memNote').textContent=m.note;
   card.style.setProperty('--tilt',(idx%2?1.5:-1.5)+'deg');
@@ -334,7 +377,7 @@ function render(){
   $('#prevBtn').style.visibility=idx?'visible':'hidden';
   $('#nextBtn').textContent=idx===M.length-1?'One last thing 💌':'Next ›';
 }
-function next(){ if(idx<M.length-1){idx++;render();} else { show('final'); typeLetter(); } }
+function next(){ if(idx<M.length-1){idx++;render();} else { show('hi'); } }
 function prev(){ if(idx>0){idx--;render();} }
 $('#laneBtn').onclick=function(){ idx=0; render(); show('memories'); };
 $('#nextBtn').onclick=next;
@@ -342,7 +385,7 @@ $('#prevBtn').onclick=prev;
 var sx=null;
 $('#memories').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
 $('#memories').addEventListener('touchend',function(e){
-  if(sx===null) return;
+  if(sx===null || current!=='memories') return;
   var dx=e.changedTouches[0].clientX-sx;
   if(Math.abs(dx)>50){ if(dx<0) next(); else prev(); }
   sx=null;
@@ -350,25 +393,43 @@ $('#memories').addEventListener('touchend',function(e){
 $('#photo').onclick=function(){
   var s=cache[M[idx].n];
   if(s){ $('#lbImg').src=s; $('#lightbox').classList.remove('hidden'); }
+  else render();
 };
 $('#lightbox').onclick=function(){ this.classList.add('hidden'); };
+
+/* hi jana → wanna hear → letter */
+function nope(back){
+  restart($('#nopeTxt')); show('nope');
+  setTimeout(function(){ show(back); },1800);
+}
+$('#naahBtn').onclick=function(){ if(current==='hi') nope('hi'); };
+$('#hiBtn').onclick=function(){
+  if(current!=='hi') return;
+  show('waved');
+  setTimeout(function(){ show('hear'); },1800);
+};
+$('#noBtn').onclick=function(){ if(current==='hear') nope('hear'); };
+$('#yesBtn').onclick=function(){ if(current!=='hear') return; show('final'); typeLetter(); };
 
 var typing;
 function typeLetter(){
   var el=$('#letterText'), box=$('#letter'), txt=CONFIG.letter, i=0;
   el.textContent=''; el.classList.remove('done'); clearInterval(typing);
+  $('#sign').classList.remove('show'); $('#moreBtn').classList.add('hidden');
   typing=setInterval(function(){
     el.textContent=txt.slice(0,++i);
     box.scrollTop=box.scrollHeight;
     if(i>=txt.length){
       clearInterval(typing); el.classList.add('done');
-      $('#sign').classList.add('show'); $('#closeBtn').classList.remove('hidden');
+      $('#sign').classList.add('show'); box.scrollTop=box.scrollHeight;
+      $('#moreBtn').classList.remove('hidden');
     }
-  },35);
+  },32);
   box.onclick=function(){ if(i<txt.length) i=txt.length-1; };
 }
-$('#closeBtn').onclick=function(){ show('end'); confetti(); };
+$('#moreBtn').onclick=function(){ restart($('#loveTxt')); show('love'); confetti(); };
 
+/* replay */
 $('#replayBtn').onclick=function(){
   cut=false;
   $('#cakeWrap').classList.remove('cut');
@@ -377,8 +438,6 @@ $('#replayBtn').onclick=function(){
   $('#afterCut').classList.add('hidden');
   $('#cutBtn').classList.remove('hidden');
   $('#cakeTitle').classList.remove('hidden');
-  $('#sign').classList.remove('show');
-  $('#closeBtn').classList.add('hidden');
   idx=0; show('intro');
 };
 </script>
