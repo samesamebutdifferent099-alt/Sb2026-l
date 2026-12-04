@@ -27,6 +27,10 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
 .heart{position:absolute;bottom:-40px;opacity:.75;animation:floatUp linear forwards}
 @keyframes floatUp{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
 #confetti{position:fixed;inset:0;z-index:20;pointer-events:none}
+.cd{display:flex;gap:10px;margin:22px 0 8px}
+.cd div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 6px;min-width:66px}
+.cd b{display:block;font-size:1.9rem;font-weight:600;line-height:1.2}
+.cd span{font-size:.62rem;letter-spacing:1px;text-transform:uppercase;opacity:.7}
 #code{width:240px;padding:14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;font:600 1.1rem 'Poppins',sans-serif;text-align:center;letter-spacing:1px;margin-bottom:18px;outline:none}
 #code::placeholder{color:rgba(255,255,255,.5)}
 #err{color:#ffd1dc;min-height:24px;margin-top:12px;font-size:.9rem}
@@ -60,8 +64,7 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
 .knife::after{content:'';position:absolute;top:46px;left:0;width:18px;height:94px;border-radius:2px 2px 14px 0;background:linear-gradient(90deg,#9e9e9e,#fff 40%,#cfcfcf)}
 .knife.go{animation:knifeCut 1.4s ease-in-out forwards}
 @keyframes knifeCut{0%{opacity:0;transform:translateY(-30px)}20%{opacity:1;transform:translateY(-30px)}65%{opacity:1;transform:translateY(150px)}100%{opacity:0;transform:translateY(150px)}}
-#afterCut h1{font-size:clamp(2.2rem,10vw,3rem)}
-#afterCut .sub{margin:8px auto 18px}
+#afterCut h1{font-size:clamp(2.2rem,10vw,3rem);margin-bottom:20px}
 .pop{animation:popIn .7s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .card{width:min(86vw,360px);background:#fffaf7;color:#4a1a2c;padding:12px 12px 16px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.4);margin:10px 0 14px;transform:rotate(var(--tilt,0deg))}
@@ -105,7 +108,20 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
 <audio id="music" loop preload="auto"></audio>
 <div id="lightbox" class="hidden"><img id="lbImg" alt=""></div>
 
-<section id="lock" class="screen active">
+<section id="countdown" class="screen">
+  <div class="gift">⏳</div>
+  <h2 class="script">Something special is coming…</h2>
+  <p class="sub" style="margin-bottom:0">Your surprise opens on 5th December 💖</p>
+  <div class="cd">
+    <div><b id="cdD">0</b><span>days</span></div>
+    <div><b id="cdH">00</b><span>hours</span></div>
+    <div><b id="cdM">00</b><span>mins</span></div>
+    <div><b id="cdS">00</b><span>secs</span></div>
+  </div>
+  <p class="sub">Come back when the timer hits zero ✨</p>
+</section>
+
+<section id="lock" class="screen">
   <div class="gift">🔒</div>
   <h2 class="script">Only for <span class="nm">Shreya</span></h2>
   <p class="sub" id="hint"></p>
@@ -122,7 +138,7 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
 </section>
 
 <section id="cakeScreen" class="screen">
-  <h2 class="script" id="cakeTitle">Make a wish… 🕯️</h2>
+  <h2 class="script" id="cakeTitle">Happy Birthday Jana 🎂</h2>
   <div class="cake-wrap" id="cakeWrap">
     <div class="plate"></div>
     <div class="half left"><div class="tier bottom"><div class="cake-name nm"></div></div><div class="tier top"></div></div>
@@ -137,8 +153,7 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
   <button class="btn" id="cutBtn">Cut the cake 🔪</button>
   <div id="afterCut" class="hidden">
     <h1 class="script pop">Happy Birthday<br><span class="nm"></span>! 🎉</h1>
-    <p class="sub">May every wish you just made come true 💫</p>
-    <button class="btn" id="laneBtn">Walk down memory lane 📸</button>
+    <button class="btn" id="laneBtn">Ready for more? ✨</button>
   </div>
 </section>
 
@@ -177,6 +192,7 @@ h2.script{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:0 0 14px rgba(255,92,13
 var CONFIG = {
   name: "Shreya",
   from: "",
+  unlockAt: "2026-12-05T00:00:00+05:30",
   passcode: "marinedrive",
   hint: "Where did we end up the morning after our whole night out? 🌅",
   music: "",
@@ -257,7 +273,6 @@ function preload(){CONFIG.memories.forEach(function(m){getPhoto(m.n,function(){}
 
 function norm(s){return String(s).replace(/\s+/g,'').toLowerCase();}
 $('#hint').textContent=CONFIG.hint;
-if(!CONFIG.passcode){ show('intro'); preload(); }
 function unlock(){
   if(norm($('#code').value)===norm(CONFIG.passcode)){
     $('#code').blur(); show('intro'); preload();
@@ -269,13 +284,30 @@ function unlock(){
 $('#unlockBtn').onclick=unlock;
 $('#code').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
 
+/* countdown → password */
+var target=new Date(CONFIG.unlockAt).getTime();
+var testMode=location.search.indexOf('test')>-1;
+var cdTimer=null;
+function pad(n){return (n<10?'0':'')+n;}
+function startSite(){ if(CONFIG.passcode) show('lock'); else { show('intro'); preload(); } }
+function tick(){
+  var d=target-Date.now();
+  if(d<=0){ clearInterval(cdTimer); confetti(); startSite(); return; }
+  var s=Math.floor(d/1000);
+  $('#cdD').textContent=Math.floor(s/86400);
+  $('#cdH').textContent=pad(Math.floor(s%86400/3600));
+  $('#cdM').textContent=pad(Math.floor(s%3600/60));
+  $('#cdS').textContent=pad(s%60);
+}
+if(testMode || Date.now()>=target){ startSite(); }
+else { show('countdown'); tick(); cdTimer=setInterval(tick,1000); }
+
 $('#openBtn').onclick=function(){ startMusic(); show('cakeScreen'); };
 
 var cut=false;
 function cutCake(){
   if(cut) return; cut=true;
   $('#cutBtn').classList.add('hidden');
-  $('#cakeTitle').textContent='Wish made… ✨';
   $('#candles').classList.add('out');
   setTimeout(function(){ $('#candles').classList.add('gone'); $('#knife').classList.add('go'); },900);
   setTimeout(function(){ $('#cakeWrap').classList.add('cut'); },1750);
@@ -345,7 +377,6 @@ $('#replayBtn').onclick=function(){
   $('#afterCut').classList.add('hidden');
   $('#cutBtn').classList.remove('hidden');
   $('#cakeTitle').classList.remove('hidden');
-  $('#cakeTitle').textContent='Make a wish… 🕯️';
   $('#sign').classList.remove('show');
   $('#closeBtn').classList.add('hidden');
   idx=0; show('intro');
